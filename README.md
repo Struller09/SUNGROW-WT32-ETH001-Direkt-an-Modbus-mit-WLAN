@@ -1,0 +1,1 @@
+# SUNGROW-WT32-ETH001-Direkt-an-Modbus-mit-WLAN
