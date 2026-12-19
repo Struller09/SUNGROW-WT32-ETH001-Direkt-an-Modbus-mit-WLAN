@@ -1,0 +1,134 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.5/tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\Striker\ESP32_ETH\SUNGROW-WT32-ETH001-Direkt-an-Modbus-mit-WLAN\build\sungrow_wt32.elf C:\Users\Striker\ESP32_ETH\SUNGROW-WT32-ETH001-Direkt-an-Modbus-mit-WLAN\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'C:/Espressif/frameworks/esp-idf-v5.5.5/\tools\idf.py' '-p' 'COM3'
+ets Jun  8 2016 00:22:57
+
+rst:0x10 (RTCWDT_RTC_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6280
+load:0x40078000,len:15916
+ho 0 tail 12 room 4
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (29) boot: ESP-IDF v5.5.5-dirty 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 19 2026 13:34:44[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v1.1[0m
+[0;32mI (34) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (45) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (52) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 otadata          OTA data         01 00 0000f000 00002000[0m
+[0;32mI (71) boot:  2 phy_init         RF data          01 01 00011000 00001000[0m
+[0;32mI (77) boot:  3 ota_0            OTA app          00 10 00020000 001e0000[0m
+[0;32mI (84) boot:  4 ota_1            OTA app          00 11 00200000 001e0000[0m
+[0;32mI (91) boot: End of partition table[0m
+[0;32mI (94) boot: No factory image, trying OTA 0[0m
+[0;32mI (98) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=2d980h (186752) map[0m
+[0;32mI (169) esp_image: segment 1: paddr=0004d9a8 vaddr=3ffb0000 size=02670h (  9840) load[0m
+[0;32mI (173) esp_image: segment 2: paddr=00050020 vaddr=400d0020 size=aad6ch (699756) map[0m
+[0;32mI (412) esp_image: segment 3: paddr=000fad94 vaddr=3ffb2670 size=01ea8h (  7848) load[0m
+[0;32mI (415) esp_image: segment 4: paddr=000fcc44 vaddr=40080000 size=18548h ( 99656) load[0m
+[0;32mI (455) esp_image: segment 5: paddr=00115194 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (468) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (512) boot: Set actual ota_seq=1 in otadata[0][0m
+[0;32mI (512) boot: Disabling RNG early entropy source...[0m
+[0;32mI (522) cpu_start: Multicore app[0m
+[0;32mI (530) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (531) cpu_start: Pro cpu start user code[0m
+[0;32mI (531) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (533) app_init: Application information:[0m
+[0;32mI (536) app_init: Project name:     sungrow_wt32[0m
+[0;32mI (541) app_init: App version:      92a3e16-dirty[0m
+[0;32mI (545) app_init: Compile time:     Dec 19 2026 13:34:12[0m
+[0;32mI (550) app_init: ELF file SHA256:  653115ebc...[0m
+[0;32mI (555) app_init: ESP-IDF:          v5.5.5-dirty[0m
+[0;32mI (559) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (563) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (567) efuse_init: Chip rev:         v1.1[0m
+[0;32mI (571) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (577) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (582) heap_init: At 3FFBA0A0 len 00025F60 (151 KiB): DRAM[0m
+[0;32mI (587) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (593) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (598) heap_init: At 40098548 len 00007AB8 (30 KiB): IRAM[0m
+[0;32mI (605) spi_flash: detected chip: generic[0m
+[0;32mI (607) spi_flash: flash io: dio[0m
+[0;32mI (611) main_task: Started on CPU0[0m
+[0;32mI (611) main_task: Calling app_main()[0m
+[0;32mI (621) SUNGROW_WLAN: Keine gespeicherte Konfiguration, nutze Standardwerte.[0m
+[0;32mI (621) SUNGROW_WLAN: Wechselrichter-Profil: Sungrow SH-RT (Hybrid)[0m
+[0;32mI (631) SUNGROW_WLAN: Konfiguration: Sungrow-IP = 192.168.200.2, Wallbox-IP = (aus)[0m
+[0;32mI (651) wifi:wifi driver task: 3ffc2408, prio:23, stack:6656, core=0[0m
+[0;32mI (651) wifi:wifi firmware version: b9f67df[0m
+[0;32mI (651) wifi:wifi certification version: v7.0[0m
+[0;32mI (651) wifi:config NVS flash: enabled[0m
+[0;32mI (651) wifi:config nano formatting: disabled[0m
+[0;32mI (661) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (661) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (671) wifi:Init management short buffer num: 32[0m
+[0;32mI (671) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (671) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (681) wifi:Init static rx buffer num: 10[0m
+[0;32mI (681) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (691) wifi_init: rx ba win: 6[0m
+[0;32mI (691) wifi_init: accept mbox: 6[0m
+[0;32mI (691) wifi_init: tcpip mbox: 32[0m
+[0;32mI (701) wifi_init: udp mbox: 6[0m
+[0;32mI (701) wifi_init: tcp mbox: 6[0m
+[0;32mI (701) wifi_init: tcp tx win: 5760[0m
+[0;32mI (701) wifi_init: tcp rx win: 5760[0m
+[0;32mI (711) wifi_init: tcp mss: 1440[0m
+[0;32mI (711) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (711) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (971) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1041) wifi:mode : softAP (68:09:47:d1:30:71)[0m
+[0;32mI (1051) wifi:Total power save buffer number: 16[0m
+[0;32mI (1051) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1051) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1051) SUNGROW_WLAN: WLAN: Hotspot 'SG-Steuer-680947D13071' (192.168.4.1), Heimnetz: noch nicht eingerichtet[0m
+[0;32mI (1051) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1071) SUNGROW_WLAN: WLAN-Init abgeschlossen, starte Ethernet...[0m
+[0;32mI (1191) esp_eth.netif.netif_glue: 68:09:47:d1:30:73[0m
+[0;32mI (1191) esp_eth.netif.netif_glue: ethernet attached to netif[0m
+[0;32mI (1191) SUNGROW_WLAN: Starte Ethernet (Wechselrichter-Netz 192.168.200.1, DHCP-Server)...[0m
+[0;32mI (5191) esp_netif_lwip: DHCP server started on interface ETH_INV with IP: 192.168.200.1[0m
+[0;32mI (5191) SUNGROW_WLAN: Ethernet-Init abgeschlossen, starte Modbus-Task...[0m
+[0;32mI (5191) SUNGROW_WLAN: Weiterleitung Modbus: Port 1502 -> Wechselrichter:502[0m
+[0;32mI (5201) SUNGROW_WLAN: Weiterleitung Web: Port 8080 -> Wechselrichter:80[0m
+[0;32mI (5201) SUNGROW_WLAN: Weiterleitung Web (https): Port 8443 -> Wechselrichter:443[0m
+[0;32mI (5211) SUNGROW_WLAN: OCPP-Server bereit: ws://<IP>/ocpp[0m
+[0;32mI (5211) SUNGROW_WLAN: Webserver gestartet.[0m
+[0;32mI (5221) main_task: Returned from app_main()[0m
+[0;32mI (28811) wifi:station: 00:e0:4c:57:bf:b5 join, AID=1, bgn, 40U[0m
+[0;32mI (28951) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (32441) wifi:<ba-add>idx:2 (ifx:1, 00:e0:4c:57:bf:b5), tid:0, ssn:138, winSize:64[0m
+[0;32mI (87721) wifi:mode : sta (68:09:47:d1:30:70) + softAP (68:09:47:d1:30:71)[0m
+[0;32mI (87721) wifi:enable tsf[0m
+[0;32mI (90931) wifi:mode : softAP (68:09:47:d1:30:71)[0m
+[0;32mI (118201) wifi:mode : sta (68:09:47:d1:30:70) + softAP (68:09:47:d1:30:71)[0m
+[0;32mI (118211) wifi:enable tsf[0m
+[0;32mI (119681) wifi:primary chan differ, old=6, new=7, start CSA timer[0m
+[0;32mI (120131) wifi:switch to channel 7[0m
+[0;32mI (120131) wifi:ap channel adjust o:6,1 n:7,1[0m
+[0;32mI (120131) wifi:new:<7,1>, old:<6,1>, ap:<7,1>, sta:<0,0>, prof:6, snd_ch_cfg:0x0[0m
+[0;32mI (120141) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (120151) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (120151) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (123171) wifi:state: run -> init (0xf00)[0m
+[0;32mI (138511) wifi:mode : softAP (68:09:47:d1:30:71)[0m
+[0;32mI (233421) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:1(originator)[0m
+[0;32mI (233421) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (233421) wifi:[ADDBA]RX DELBA, reason:39, delete tid:0, initiator:0(recipient)[0m
+[0;32mI (233431) wifi:station: 00:e0:4c:57:bf:b5 leave, AID = 1, reason = 8, bss_flags is 756835, bss:0x3ffbb454[0m
+[0;32mI (233441) wifi:new:<7,0>, old:<7,1>, ap:<7,1>, sta:<255,255>, prof:6, snd_ch_cfg:0x0[0m
+[0;32mI (233451) wifi:new:<7,1>, old:<7,0>, ap:<7,1>, sta:<255,255>, prof:6, snd_ch_cfg:0x0[0m
+[0;32mI (240991) wifi:station: 00:e0:4c:57:bf:b5 join, AID=1, bgn, 40U[0m
+[0;32mI (241061) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (245271) wifi:<ba-add>idx:2 (ifx:1, 00:e0:4c:57:bf:b5), tid:0, ssn:176, winSize:64[0m
+[0;32mI (245841) wifi:mode : sta (68:09:47:d1:30:70) + softAP (68:09:47:d1:30:71)[0m
+[0;32mI (245841) wifi:enable tsf[0m
+[0;32mI (249041) wifi:mode : softAP (68:09:47:d1:30:71)[0m

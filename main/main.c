@@ -3745,13 +3745,18 @@ static void html_attr(char *dst, size_t n, const char *s) {
 static esp_err_t wifi_get_handler(httpd_req_t *req) {
     if (!guard(req, false)) return ESP_OK;
 
+    wifi_mode_t mode0 = WIFI_MODE_APSTA;
+    esp_wifi_get_mode(&mode0);
+    bool temp_sta = (mode0 == WIFI_MODE_AP);       // fuer den Scan kurz die Station zuschalten
+    if (temp_sta) { esp_wifi_set_mode(WIFI_MODE_APSTA); vTaskDelay(pdMS_TO_TICKS(300)); }
     uint16_t n = 16;
     wifi_ap_record_t *rec = calloc(n, sizeof(wifi_ap_record_t));
     wifi_scan_config_t sc = { .show_hidden = false };
     bool scanned = rec && esp_wifi_scan_start(&sc, true) == ESP_OK && esp_wifi_scan_get_ap_records(&n, rec) == ESP_OK;
     if (!scanned) n = 0;
+    if (temp_sta) esp_wifi_set_mode(WIFI_MODE_AP);
 
-    char line[320], esc[200];
+    char line[520], esc[200];
     httpd_resp_set_type(req, "text/html; charset=utf-8");
     httpd_resp_send_chunk(req, HTML_HEAD, HTTPD_RESP_USE_STRLEN);
     httpd_resp_send_chunk(req, "<h2>WLAN einrichten</h2>", HTTPD_RESP_USE_STRLEN);
@@ -3798,6 +3803,9 @@ static esp_err_t config_wifi_post_handler(httpd_req_t *req) {
             "/wifi", "Zurück");
     }
 
+    wifi_mode_t mode0 = WIFI_MODE_APSTA;
+    esp_wifi_get_mode(&mode0);
+    if (mode0 == WIFI_MODE_AP) { esp_wifi_set_mode(WIFI_MODE_APSTA); vTaskDelay(pdMS_TO_TICKS(300)); }
     wifi_config_t old = {0};
     esp_wifi_get_config(WIFI_IF_STA, &old);
     wifi_config_t wc = {0};
@@ -3829,6 +3837,7 @@ static esp_err_t config_wifi_post_handler(httpd_req_t *req) {
         esp_wifi_disconnect();
         esp_wifi_set_config(WIFI_IF_STA, &old);
         if (g_wifi_ssid[0]) esp_wifi_connect();
+        else esp_wifi_set_mode(WIFI_MODE_AP);        // noch kein Heimnetz: zurueck zum reinen Hotspot
         r = send_message_page(req, "Verbindung fehlgeschlagen",
             "Das WLAN wurde nicht gefunden oder das Passwort stimmt nicht. Die bisherigen Einstellungen bleiben erhalten.",
             "/wifi", "Erneut versuchen");
@@ -3952,6 +3961,10 @@ static esp_netif_t *init_ethernet(void) {
     base.route_prio = 10;                      // Standardroute (Internet, NTP) bleibt das WLAN
     esp_netif_config_t cfg = { .base = &base, .driver = NULL, .stack = ESP_NETIF_NETSTACK_DEFAULT_ETH };
     esp_netif_t *eth_netif = esp_netif_new(&cfg);
+    if (!eth_netif) {
+        ESP_LOGE(TAG, "Ethernet: Netzwerk-Schnittstelle konnte nicht angelegt werden");
+        return NULL;
+    }
 
     eth_mac_config_t mac_config = ETH_MAC_DEFAULT_CONFIG();
     eth_esp32_emac_config_t esp32_emac_config = ETH_ESP32_EMAC_DEFAULT_CONFIG();
@@ -3971,10 +3984,13 @@ static esp_netif_t *init_ethernet(void) {
 
     ESP_ERROR_CHECK(esp_event_handler_register(ETH_EVENT, ESP_EVENT_ANY_ID, &eth_event_handler, NULL));
 
-    ESP_ERROR_CHECK(esp_eth_driver_install(&config, &eth_handle));
-    ESP_ERROR_CHECK(esp_netif_attach(eth_netif, esp_eth_new_netif_glue(eth_handle)));
+    esp_err_t er = esp_eth_driver_install(&config, &eth_handle);
+    if (er != ESP_OK) { ESP_LOGE(TAG, "Ethernet: Treiber-Installation fehlgeschlagen (%s)", esp_err_to_name(er)); return NULL; }
+    er = esp_netif_attach(eth_netif, esp_eth_new_netif_glue(eth_handle));
+    if (er != ESP_OK) { ESP_LOGE(TAG, "Ethernet: netif_attach fehlgeschlagen (%s)", esp_err_to_name(er)); return NULL; }
     ESP_LOGI(TAG, "Starte Ethernet (Wechselrichter-Netz %s, DHCP-Server)...", ETH_NET_IP);
-    ESP_ERROR_CHECK(esp_eth_start(eth_handle));
+    er = esp_eth_start(eth_handle);
+    if (er != ESP_OK) { ESP_LOGE(TAG, "Ethernet: Start fehlgeschlagen (%s)", esp_err_to_name(er)); return NULL; }
     return eth_netif;
 }
 
@@ -4043,9 +4059,11 @@ static void init_wifi(void) {
     st.sta.threshold.authmode = g_wifi_pass[0] ? WIFI_AUTH_WPA_PSK : WIFI_AUTH_OPEN;
     st.sta.pmf_cfg.capable = true;
 
-    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_APSTA));
+    // Ohne gespeichertes Heimnetz nur Hotspot (wie bisher); mit Heimnetz Hotspot + Station
+    bool has_home = g_wifi_ssid[0] != '\0';
+    ESP_ERROR_CHECK(esp_wifi_set_mode(has_home ? WIFI_MODE_APSTA : WIFI_MODE_AP));
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap));
-    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &st));
+    if (has_home) ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &st));
     ESP_ERROR_CHECK(esp_wifi_start());
     ESP_ERROR_CHECK(esp_wifi_set_max_tx_power(40));   // 10 dBm: kleinere Stromspitzen
 
@@ -4083,14 +4101,14 @@ void app_main(void) {
     esp_sntp_setservername(0, "pool.ntp.org");
     esp_sntp_init();
 
+    // WLAN zuerst: Heimnetz per DHCP, Hotspot zur Einrichtung (damit der Hotspot auch bei einem Ethernet-Fehler da ist)
+    init_wifi();
+    ESP_LOGI(TAG, "WLAN-Init abgeschlossen, starte Ethernet...");
+
     // Ethernet = Leitung zum Wechselrichter (kein Warten: Modbus-Task wartet auf den Link)
     s_eth_netif = init_ethernet();
-    ESP_LOGI(TAG, "Ethernet-Init abgeschlossen, starte WLAN...");
-
-    // WLAN: Heimnetz per DHCP, Hotspot zur Einrichtung
-    init_wifi();
+    ESP_LOGI(TAG, "Ethernet-Init %s, starte Modbus-Task...", s_eth_netif ? "abgeschlossen" : "FEHLGESCHLAGEN");
     fwd_start();
-    ESP_LOGI(TAG, "WLAN-Init abgeschlossen, starte Modbus-Task...");
 
     // Modbus-Task: wartet auf IP, initialisiert Modbus, pollt zyklisch
     xTaskCreate(modbus_task, "modbus_task", 8192, NULL, 5, &s_modbus_task);
